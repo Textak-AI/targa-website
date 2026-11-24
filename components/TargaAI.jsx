@@ -1339,12 +1339,17 @@ function PrivacyPage() {
       <div style={{ maxWidth: 720, margin: "0 auto" }}>
         <Eyebrow>Legal</Eyebrow>
         <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(2rem,4vw,2.8rem)", fontWeight: 300, color: C.white, marginBottom: 12 }}>Privacy Policy</h1>
-        <p style={{ ...paraStyle, color: C.g500, marginBottom: 40 }}>Last updated: April 9, 2026</p>
-        <p style={paraStyle}>Targatek Inc. ("TARGA AI," "we," "us," or "our") respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy describes how we collect, use, and safeguard information when you visit targa.ai or interact with our services.</p>
+        <p style={{ ...paraStyle, color: C.g500, marginBottom: 40 }}>Last updated: November 24, 2026</p>
+        <p style={paraStyle}>Targatek Inc. ("TARGA AI," "we," "us," or "our") respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy describes how we collect, use, and safeguard information when you visit targa.ai or targatek.com, communicate with us, or are an authorized user of the TARGA platform.</p>
         <h2 style={headStyle}>Information We Collect</h2>
         <p style={paraStyle}>We collect information you provide directly, such as your name, email address, company, title, and inquiry details when you submit our contact form or request a demo. We also collect standard technical information including IP address, browser type, and pages visited through cookies and analytics tools.</p>
         <h2 style={headStyle}>How We Use Your Information</h2>
         <p style={paraStyle}>We use the information we collect to respond to your inquiries, provide information about our platform, improve our website and services, and communicate with you about relevant updates. We do not sell, rent, or trade your personal information to third parties.</p>
+        <h2 style={headStyle}>Information We Process for Our Customers</h2>
+        <p style={paraStyle}>When a business subscribes to the TARGA platform, we process the data that business connects to or submits to the platform on its behalf, under our agreement with that business. That agreement, not this Privacy Policy, governs that data. If your information is in a system that one of our customers has connected to TARGA, please direct requests about it to that organization. We will support our customer in responding.</p>
+        <p style={paraStyle}>An authorized user may choose to share specific items, such as a document or spreadsheet, from an account their organization has authorized. Items shared this way are visible to other users in that organization.</p>
+        <p style={paraStyle}>We do not use our customers' data to train, fine-tune, or improve any artificial intelligence model, whether ours or a third party's.</p>
+        <p style={paraStyle}>TARGA's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" style={{ color: C.teal, textDecoration: "underline" }}>Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
         <h2 style={headStyle}>Data Security</h2>
         <p style={paraStyle}>We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. Our infrastructure is hosted on enterprise-grade cloud services with industry-standard security protocols.</p>
         <h2 style={headStyle}>Cookies</h2>
@@ -1352,11 +1357,12 @@ function PrivacyPage() {
         <h2 style={headStyle}>Third-Party Services</h2>
         <p style={paraStyle}>We may use third-party analytics and communication tools to operate our website and services. These providers are bound by their own privacy policies and are only permitted to use your information as necessary to provide services to us.</p>
         <h2 style={headStyle}>Your Rights</h2>
-        <p style={paraStyle}>You may request access to, correction of, or deletion of your personal information at any time by contacting us at info@targa.ai. We will respond to your request within 30 days.</p>
+        <p style={paraStyle}>You may request access to, correction of, or deletion of personal information we collect through our website and our communications with you by contacting us at info@targa.ai. We will respond within 30 days. For information processed on behalf of one of our customers, please contact that customer, as described above.</p>
         <h2 style={headStyle}>Changes to This Policy</h2>
         <p style={paraStyle}>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date.</p>
         <h2 style={headStyle}>Contact Us</h2>
-        <p style={paraStyle}>If you have questions about this Privacy Policy, please contact us at info@targa.ai or write to Targatek Inc., Fort Lauderdale, FL.</p>
+        <p style={paraStyle}>If you have questions about this Privacy Policy, please contact us at info@targa.ai or write to:</p>
+        <p style={paraStyle}>Targatek Inc.<br />3100 Ray Ferrero Jr. Blvd<br />Fort Lauderdale, FL 33314</p>
       </div>
     </section>
   );
