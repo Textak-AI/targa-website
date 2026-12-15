@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { DEFINITION, ONE_SENTENCE, POSITIONING, VALUE_GROUPS, COMPARE_ANSWER, COMPARE_COLS, COMPARE_ROWS, COMPARE_KICKER, STATS, AI_ANSWER, PROOF, HOME_FAQ, BRIEFINGS } from "./content";
 
 /* ═══ ROUTES — page keys map to real URLs (App Router) ═══ */
-export const PATHS = { home: "/", platform: "/platform", about: "/about", ceo100: "/100-ceos", contact: "/contact", privacy: "/privacy", terms: "/terms", briefings: "/briefings" };
+export const PATHS = { home: "/", platform: "/platform", about: "/about", ceo100: "/100-ceos", contact: "/contact", privacy: "/privacy", terms: "/terms", legal: "/legal", briefings: "/briefings" };
 
 const C = {
   navy: "#1f476a", navyDark: "#162d46", navyDeep: "#0f2035", navyMid: "#1a3a5c",
@@ -730,7 +730,7 @@ function Footer({ setPage }) {
               </span>
             ))}
           </div>}
-          <div style={{ display: "flex", gap: 20 }}><FL to="privacy">Privacy</FL><FL to="terms">Terms</FL></div>
+          <div style={{ display: "flex", gap: 20 }}><FL to="privacy">Privacy</FL><FL to="terms">Terms</FL><FL to="legal">Legal</FL></div>
         </div>
       </div>
     </footer>
@@ -1403,6 +1403,35 @@ function TermsPage() {
   );
 }
 
+/* ═══ PAGE: LEGAL ═══ */
+function LegalPage({ setPage }) {
+  const { mobile } = useMedia();
+  const paraStyle = { fontFamily: "'Inter',sans-serif", fontSize: "0.9rem", lineHeight: 1.8, color: C.g300, marginBottom: 16 };
+  const docs = [
+    { to: "privacy", t: "Privacy Policy", d: "How Targatek Inc. collects, uses, and safeguards information on targa.ai, targatek.com, and the TARGA platform.", u: "Last updated: November 24, 2026" },
+    { to: "terms", t: "Terms of Use", d: "The terms that apply to your use of the targa.ai website.", u: "Last updated: April 9, 2026" },
+  ];
+  return (
+    <section style={{ background: C.navyDeep, padding: mobile ? "120px 20px 60px" : "160px 40px 100px" }}>
+      <div style={{ maxWidth: 720, margin: "0 auto" }}>
+        <Eyebrow>Legal</Eyebrow>
+        <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(2rem,4vw,2.8rem)", fontWeight: 300, color: C.white, marginBottom: 12 }}>Legal</h1>
+        <p style={{ ...paraStyle, marginBottom: 40 }}>The policies and terms for TARGA, published by Targatek Inc.</p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          {docs.map((doc) => (
+            <a key={doc.to} href={PATHS[doc.to]} onClick={(e) => { e.preventDefault(); setPage(doc.to); window.scrollTo(0, 0); }} style={{ display: "block", textDecoration: "none", background: C.navyDark, border: "1px solid rgba(14,178,175,0.14)", borderRadius: 12, padding: mobile ? "20px" : "24px 28px", cursor: "pointer" }}>
+              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "1.1rem", fontWeight: 600, color: C.white, marginBottom: 8 }}>{doc.t}</div>
+              <div style={{ ...paraStyle, marginBottom: 10 }}>{doc.d}</div>
+              <div style={{ fontFamily: "'Inter',sans-serif", fontSize: "0.78rem", color: C.g500 }}>{doc.u}</div>
+            </a>
+          ))}
+        </div>
+        <p style={{ ...paraStyle, color: C.g500, marginTop: 40, marginBottom: 0 }}>Questions about these documents can be sent to info@targa.ai.</p>
+      </div>
+    </section>
+  );
+}
+
 /* ═══ MAIN ═══ */
 export function useNavigate() {
   const router = useRouter();
@@ -1423,7 +1452,7 @@ export function SiteFrame({ page, children }) {
 
 export default function TargaAI({ page = "home" }) {
   const setPage = useNavigate();
-  const pages = { home: HomePage, platform: PlatformPage, about: AboutPage, ceo100: CEO100Page, contact: ContactPage, privacy: PrivacyPage, terms: TermsPage };
+  const pages = { home: HomePage, platform: PlatformPage, about: AboutPage, ceo100: CEO100Page, contact: ContactPage, privacy: PrivacyPage, terms: TermsPage, legal: LegalPage };
   const Page = pages[page] || HomePage;
   return (
     <SiteFrame page={page}>
