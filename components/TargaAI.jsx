@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { DEFINITION, ONE_SENTENCE, POSITIONING, VALUE_GROUPS, COMPARE_ANSWER, COMPARE_COLS, COMPARE_ROWS, COMPARE_KICKER, STATS, AI_ANSWER, PROOF, HOME_FAQ, BRIEFINGS } from "./content";
 
 /* ═══ ROUTES — page keys map to real URLs (App Router) ═══ */
-export const PATHS = { home: "/", platform: "/platform", about: "/about", ceo100: "/100-ceos", contact: "/contact", privacy: "/privacy", terms: "/terms", legal: "/legal", briefings: "/briefings" };
+export const PATHS = { home: "/", platform: "/platform", about: "/about", ceo100: "/100-ceos", contact: "/contact", privacy: "/privacy", terms: "/terms", legal: "/legal", briefings: "/briefings", get: "/get" };
 
 const C = {
   navy: "#1f476a", navyDark: "#162d46", navyDeep: "#0f2035", navyMid: "#1a3a5c",
@@ -1432,6 +1432,52 @@ function LegalPage({ setPage }) {
   );
 }
 
+/* Store links for the /get page. A store with no link is left off the page. */
+const STORE_LINKS = {
+  ios: "",
+  android: "https://play.google.com/store/apps/details?id=app.targa.ai",
+};
+
+function GetPage() {
+  const { mobile } = useMedia();
+  const [device, setDevice] = useState(null);
+  useEffect(() => {
+    const ua = navigator.userAgent || "";
+    if (/android/i.test(ua)) setDevice("android");
+    else if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) setDevice("ios");
+  }, []);
+  const stores = [
+    { key: "ios", name: "App Store", sub: "For iPhone and iPad", href: STORE_LINKS.ios },
+    { key: "android", name: "Google Play", sub: "For Android phones and tablets", href: STORE_LINKS.android },
+  ].filter((s) => s.href).sort((x, y) => (y.key === device) - (x.key === device));
+  const paraStyle = { fontFamily: "'Inter',sans-serif", fontSize: "1rem", lineHeight: 1.7, color: C.g300 };
+  return (
+    <section style={{ background: C.navyDeep, padding: mobile ? "120px 20px 60px" : "160px 40px 100px" }}>
+      <div style={{ maxWidth: 720, margin: "0 auto" }}>
+        <Eyebrow>Get the app</Eyebrow>
+        <h1 style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: "clamp(2rem,4vw,2.8rem)", fontWeight: 300, color: C.white, marginBottom: 12, textWrap: "balance" }}>TARGA on your phone and tablet</h1>
+        <p style={{ ...paraStyle, marginBottom: 36, maxWidth: 560 }}>Choose your store to install TARGA, then sign in with your TARGA account.</p>
+        <div style={{ display: "grid", gridTemplateColumns: mobile || stores.length < 2 ? "1fr" : "1fr 1fr", gap: 16 }}>
+          {stores.map((s) => {
+            const yours = s.key === device;
+            return (
+              <a key={s.key} href={s.href} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, textDecoration: "none", background: yours ? C.teal : C.navyDark, border: "1px solid " + (yours ? C.teal : "rgba(14,178,175,0.35)"), borderRadius: 12, padding: mobile ? "20px" : "24px 28px", minHeight: 96 }}>
+                <span>
+                  <span style={{ display: "block", fontFamily: "'Inter',sans-serif", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: yours ? C.navyDeep : C.teal, marginBottom: 6 }}>{yours ? "For this device" : "Get it on"}</span>
+                  <span style={{ display: "block", fontFamily: "'Space Grotesk',sans-serif", fontSize: "1.4rem", fontWeight: 600, color: yours ? C.navyDeep : C.white }}>{s.name}</span>
+                  <span style={{ display: "block", fontFamily: "'Inter',sans-serif", fontSize: "0.86rem", fontWeight: 500, color: yours ? C.navyDeep : C.g300, marginTop: 4 }}>{s.sub}</span>
+                </span>
+                <span aria-hidden="true" style={{ fontFamily: "'Inter',sans-serif", fontSize: "1.4rem", color: yours ? C.navyDeep : C.teal }}>&rarr;</span>
+              </a>
+            );
+          })}
+        </div>
+        <p style={{ ...paraStyle, fontSize: "0.9rem", color: C.g300, marginTop: 36, marginBottom: 0 }}>Need an account or help signing in? Write to info@targa.ai.</p>
+      </div>
+    </section>
+  );
+}
+
 /* ═══ MAIN ═══ */
 export function useNavigate() {
   const router = useRouter();
@@ -1452,7 +1498,7 @@ export function SiteFrame({ page, children }) {
 
 export default function TargaAI({ page = "home" }) {
   const setPage = useNavigate();
-  const pages = { home: HomePage, platform: PlatformPage, about: AboutPage, ceo100: CEO100Page, contact: ContactPage, privacy: PrivacyPage, terms: TermsPage, legal: LegalPage };
+  const pages = { home: HomePage, platform: PlatformPage, about: AboutPage, ceo100: CEO100Page, contact: ContactPage, privacy: PrivacyPage, terms: TermsPage, legal: LegalPage, get: GetPage };
   const Page = pages[page] || HomePage;
   return (
     <SiteFrame page={page}>
